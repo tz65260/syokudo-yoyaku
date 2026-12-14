@@ -1,0 +1,14 @@
+ja:
+  activerecord:
+    models:
+      customer: 顧客情報
+      reservation: 予約情報
+    attributes:
+      customer:
+        classroom: クラス
+        name: 氏名
+        password: パスワード
+        password_confirmation: パスワード確認
+      reservation:
+        customer: 予約者情報
+        number_of_pieces: 予約個数
