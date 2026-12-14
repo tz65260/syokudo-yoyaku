@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  product_name: MyString
+  price: 1
+  carry_over: 1
+  number_of_stock: 1
+  number_of_issues: 1
+  note: MyString
+  picture: MyString
+  inventory: 1
+
+two:
+  product_name: MyString
+  price: 1
+  carry_over: 1
+  number_of_stock: 1
+  number_of_issues: 1
+  note: MyString
+  picture: MyString
+  inventory: 1
