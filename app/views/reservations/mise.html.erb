@@ -1,0 +1,36 @@
+ 
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Reservations" %>
+
+<h1 style="text-align: center;">予約一覧</h1>
+<div id="reservations">
+  <table>
+    <tr>
+      <th>予約番号</th>
+      <th>クラス</th>
+      <th>名前</th>
+      <th>商品名</th>
+      <th>個数</th>
+      <th>金額</th>
+      <th>受取日</th>
+    </tr>
+
+    <% @reservations.each do |reservation| %>
+    <tr>
+      <td><%= reservation.reservation_group_id %></td>
+      <td><%= reservation.classroom %></td>
+      <td><%= reservation.name %></td>
+      <td><%= reservation.product_master&.product_name %></td>
+      <td><%= reservation.number_of_pieces %></td>
+      <td>
+        <%= reservation.product_master ? reservation.total_price : "—" %>
+        <%= "円" if reservation.product_master %>
+      </td>
+      <td>
+        <%= reservation.pickup_date&.strftime("%-m月%-d日") %><%= "（#{%w[日 月 火 水 木 金 土][reservation.pickup_date.wday]}）" if reservation.pickup_date %>
+      </td>
+    </tr>
+    <% end %>
+  </table>
+</div>

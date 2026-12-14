@@ -1,0 +1,22 @@
+
+<div class="top-page">
+
+  <h1>🍞松江工業 食堂予約サイト🥪</h1>
+
+  <p>
+    パンの予約ができます!！
+  </p>
+
+  <div class="button-area" style="display: flex; justify-content: center; gap: 25px; flex-wrap: wrap;">
+
+    <%= link_to "新規予約",
+        new_reservation_path,
+        class: "button" %>
+
+    <%= link_to "予約番号確認",
+        reservation_lookup_path,
+        class: "button" %>
+
+  </div>
+
+</div>

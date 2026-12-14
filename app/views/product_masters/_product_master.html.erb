@@ -1,0 +1,33 @@
+<div class="margin">
+ <div id="<%= dom_id product_master %>">
+    <p>
+     <strong>商品名:</strong>
+     <%= product_master.product_name %>
+    </p>
+
+    <p>
+     <strong>価格:</strong>
+     <%= product_master.price %>円
+    </p>
+    
+    <p>
+     <strong>出庫数:</strong>
+     <%= product_master.number_of_issues %>個
+    </p>
+    <p>
+     <strong>予約個数:</strong>
+     <%= product_master.carry_over %>個
+    </p>
+    <p>
+     <strong>商品の説明:</strong>
+     <%= product_master.note %>
+    </p>
+
+    <p>
+     <strong>画像:</strong>
+     <%= image_tag(product_master.picture_url, width: '200px') if product_master.picture.present? %>
+    </p>
+
+    
+ </div>
+</div>

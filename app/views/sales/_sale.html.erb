@@ -1,0 +1,18 @@
+<div id="<%= dom_id sale %>">
+<p1>登録した商品・個数・合計金額を編集したい場合は「会計編集」を押してください</p1><br>
+  <p>
+    <strong>商品名:</strong>
+    <%= sale.product_master.product_name %>
+  </p>
+
+  <p>
+    <strong>合計金額:</strong>
+    <%= sale.sum %>円
+  </p>
+
+  <p>
+    <strong>個数:</strong>
+    <%= sale.number_of_pieces %>個
+  </p>
+
+</div>

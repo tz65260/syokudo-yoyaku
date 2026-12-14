@@ -1,0 +1,26 @@
+<% content_for :title, "Customers" %>
+
+<h1>予約トップ</h1>
+<p1>初めて使用される方はユーザー登録を行ってください。</p1><br>
+<%= link_to "新規登録", new_customer_path,class:"button1" %>
+<h2>ログイン</h2>
+<p1>使用されたことのある方はユーザー認証を行ってください。</p1><br>
+<%= form_with url: search_customers_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :classroom,"クラス", style: "display: block" %>
+     <%= form.select :classroom,Customer.classlist, {include_blank: "選択してください"}, { class: "form-select" }%>
+  </div>
+
+  <div>
+    <%= form.label :name,"氏名", style: "display: block" %>
+    <%= form.text_field :name, placeholder: "名前を入力"  ,class:"form-text-field"%>
+  </div>
+
+  <div>
+    <%= form.label :password,"パスワード", style: "display: block" %>
+    <%= form.password_field :password, placeholder: "パスワードを入力",class:"form-text-field" %>
+  </div>
+  <div>
+    <%= form.submit "送信",class:"submit-button"%>
+  </div>
+<% end %>

@@ -1,0 +1,15 @@
+<% content_for :title, "New sale" %>
+
+<h1>会計入力</h1>
+
+<%= render "form", sale: @sale %>
+
+<br>
+<p>売上総額：<%= @total_sum %>円 </p>
+
+
+<div>
+  <%= link_to "会計一覧へ戻る", sales_path %>｜
+
+  <%= link_to "予約確認", customers_kensaku_path %>
+</div>

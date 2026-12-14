@@ -1,0 +1,63 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "売上一覧" %>
+
+<h1>商品別売上</h1>
+
+
+<div class="sales-summary">
+
+  <div class="summary-box">
+    <div class="summary-title">💰 売上合計</div>
+    <div class="summary-number">
+      <%= @total_sum %>円
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <div class="summary-title">🥪 販売個数</div>
+    <div class="summary-number">
+      <%= @total_pieces %>個
+    </div>
+  </div>
+
+</div>
+
+
+<div id="sales">
+
+  <table>
+    <tr>
+      <th>商品名</th>
+      <th>販売個数</th>
+      <th>売上金額</th>
+    </tr>
+
+    <% @product_sales.each do |product_sale| %>
+
+      <tr>
+
+        
+    <td>
+      <% if product_sale[:product_master].present? %>
+      <%= link_to product_sale[:product_master].product_name,  sales_product_path(product_sale[:product_master].id) %>
+    <% else %>
+      削除済み商品
+    <% end %>
+    </td>
+
+        <td>
+          <%= product_sale[:number_of_pieces] %>個
+        </td>
+
+        <td>
+          <%= product_sale[:total_sum] %>円
+        </td>
+
+      </tr>
+
+    <% end %>
+
+  </table>
+
+</div>

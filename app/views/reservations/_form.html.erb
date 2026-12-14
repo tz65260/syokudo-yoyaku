@@ -1,0 +1,207 @@
+
+<%= form_with(model: reservation) do |form| %>
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+
+<% @product_masters.each do |product| %>
+  <% special_product = @special_product_limits.key?(product.product_name) %>
+  <% remaining = @special_product_remaining[product.id] || 0 %>
+
+  <div class="menu-card">
+
+    <label class="menu-label">
+
+      <%= check_box_tag "products[#{product.id}][selected]",
+          "1",
+          false,
+          class: "product-check",
+          disabled: special_product && remaining <= 0 %>
+
+      <div class="menu-image">
+        <%= image_tag product.picture.url if product.picture? %>
+      </div>
+
+      <div class="menu-info">
+
+        <div class="menu-title">
+          <%= product.product_name %>
+        </div>
+
+        <div class="menu-price">
+          <%= product.price %>円
+        </div>
+
+        <div class="menu-note">
+          <%= product.note %>
+        </div>
+
+        <% if special_product %>
+          <div class="menu-note">
+            <% if remaining > 0 %>
+              予約受付残り：<%= remaining %>個
+            <% else %>
+              受付終了
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="menu-quantity">
+          個数
+          <%= number_field_tag "products[#{product.id}][quantity]",
+              0,
+              min: 0,
+              max: (special_product ? 1 : nil),
+              class: "quantity-box product-quantity",
+              disabled: special_product && remaining <= 0 %>
+          個
+        </div>
+
+      </div>
+
+    </label>
+
+  </div>
+
+<% end %>
+</div>
+
+<br>
+
+<div>
+  <%= form.label :classroom, "クラス", style: "display: block" %>
+  <%= form.select :classroom, [
+    "M1",
+    "M2",
+    "M3",
+    "F1",
+    "F2",
+    "F3",
+    "J1",
+    "J2",
+    "J3",
+    "EC1",
+    "EC2",
+    "EC3",
+    "K1",
+    "K2",
+    "K3",
+    "教職員"
+  ], { include_blank: "選択してください" }, { class: "form-select", required: true } %>
+</div>
+
+<div>
+  <%= form.label :name, "名前", style: "display: block" %>
+  <%= form.text_field :name, class: "form-text-field", required: true %>
+</div>
+
+<div>
+  <%= form.submit "予約確定", class: "submit-button" %>
+</div>
+
+<% end %>
+
+<style>
+.menu-card{
+  width: 700px;
+  margin: 15px auto;
+  border: 2px solid #ddd;
+  border-radius: 15px;
+  background: white;
+  transition: 0.2s;
+}
+
+.menu-label{
+  display:flex;
+  align-items:center;
+  padding:20px;
+  cursor:pointer;
+}
+
+.product-check{
+  display:none;
+}
+
+.menu-card:has(.product-check:checked){
+  border:3px solid #ff4d6d;
+  background:#fff5f7;
+}
+
+.menu-image img{
+  width:150px;
+  height:150px;
+  object-fit:contain;
+}
+
+.menu-info{
+  margin-left:30px;
+  flex:1;
+}
+
+.menu-title{
+  font-size:32px;
+  font-weight:bold;
+}
+
+.menu-price{
+  font-size:24px;
+  margin-top:10px;
+}
+
+.menu-note{
+  font-size:20px;
+  color:#555;
+  margin-top:10px;
+}
+
+.menu-quantity{
+  margin-top:15px;
+  font-size:24px;
+}
+
+.quantity-box{
+  width:80px;
+  height:45px;
+  font-size:24px;
+  text-align:center;
+}
+
+.menu-card:hover{
+  transform:scale(1.01);
+}
+
+.product-card {
+  border: 3px solid transparent;
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.2s;
+}
+
+.product-card:hover {
+  transform: scale(1.03);
+}
+
+.product-card:has(input[type="radio"]:checked) {
+  border-color: red;
+  background-color: #fff0f0;
+}
+</style>
+
+<script>
+document.addEventListener("change", function(event) {
+  if (!event.target.matches(".product-check")) {
+    return;
+  }
+
+  const check = event.target;
+
+  const quantityBox = check.closest(".menu-label")
+                           .querySelector(".product-quantity");
+
+  if (check.checked && Number(quantityBox.value) === 0) {
+    quantityBox.value = 1;
+  }
+
+  if (!check.checked) {
+    quantityBox.value = 0;
+  }
+});
+</script>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= controller_name == "home" || controller_name == "reservations" ? "松工食堂予約" : "松工食堂管理者" %></title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="accounting-navbar">
+    <div class="navbar-title">
+  <% if controller_name == "home" ||
+        (controller_name == "reservations" &&
+        ["new", "create", "top", "lookup"].include?(action_name)) %>
+    🍴 松工食堂予約
+  <% elsif user_signed_in? && current_user.admin? %>
+    💰 松工食堂管理者
+  <% else %>
+    🍴 松工食堂予約
+  <% end %>
+</div>
+    <% if user_signed_in? && current_user.admin? && controller_name != "home" && !(controller_name == "reservations" && ["new", "top", "lookup"].include?(action_name)) %>
+      <div class="navbar-menu">
+    <%= link_to "TOP", sales_kanri_path, class: "nav-link" %>
+  </div>
+<% end %>
+  <% if controller_name == "reservations" && ["lookup", "new"].include?(action_name) %>
+  <div class="navbar-menu">
+    <%= link_to "TOP", root_path, class: "nav-link" %>
+  </div>
+<% end %>
+    </nav>
+
+        <main>
+      <% if flash[:alert].present? %>
+        <p style="color: red; text-align: center; font-weight: bold;">
+          <%= flash[:alert] %>
+        </p>
+      <% end %>
+
+      <% if flash[:notice].present? %>
+        <p style="color: green; text-align: center; font-weight: bold;">
+          <%= flash[:notice] %>
+        </p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

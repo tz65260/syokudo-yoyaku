@@ -1,0 +1,12 @@
+<% content_for :title, "Editing customer" %>
+
+<h1>顧客情報編集</h1>
+
+<%= render "form", customer: @customer %>
+
+<br>
+
+<div>
+  <%= link_to "詳細表示", @customer %> |
+  <%= link_to "顧客一覧に戻る", customers_path %>
+</div>

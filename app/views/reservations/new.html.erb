@@ -1,0 +1,17 @@
+
+<% content_for :title, "New reservation" %>
+
+<div class="margin">
+  <h1>新規予約</h1>
+
+  <% if @reservation_open %>
+    <p1>予約したい商品を選択し、クラスと名前を入力してください。</p1><br>
+
+    <%= render "form", reservation: @reservation %>
+  <% else %>
+    <p>現在、予約受付時間外のため予約できません。</p>
+    <p>受付時間は9:00〜15:00です。</p>
+  <% end %>
+
+  <br>
+</div>

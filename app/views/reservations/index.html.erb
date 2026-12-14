@@ -1,0 +1,29 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Reservations" %>
+
+<h1>予約一覧</h1>
+<div id="reservations">
+  <p1 >新しく商品を予約したい場合は新規予約に進むを押してください。</p1><br>
+  <table>
+    <tr>
+      <th>クラス</th>
+      <th>名前</th>
+      <th>商品名</th>
+      <th>個数</th>
+      <th>金額</th>
+      <th></th>
+    </tr>
+    <% @reservations.each do |reservation| %>
+    <tr>
+      <td><%= reservation.classroom %></td>
+      <td><%= reservation.name %></td>
+      <td><%= reservation.product_master.product_name %></td>
+      <td><%= reservation.number_of_pieces %>個</td>
+      <td><%= reservation.total_price %>円</td>
+      <td><%= reservation.pickuptime %></td>
+      <td><%= link_to "詳細表示", reservation %></td>
+    </tr>
+    <% end %>
+  </table> 
+</div>

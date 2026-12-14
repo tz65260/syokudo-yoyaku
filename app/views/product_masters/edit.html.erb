@@ -1,0 +1,14 @@
+<div class="margin">
+ <% content_for :title, "Editing product master" %>
+
+ <h1>編集</h1>
+
+ <%= render "form", product_master: @product_master %>
+
+ <br>
+
+ <div>
+   <%= link_to "商品の表示", @product_master ,class:"button1"%>
+   <%= link_to "一覧へ戻る", product_masters_path ,class:"button1"%>
+ </div>
+</div>

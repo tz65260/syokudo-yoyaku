@@ -1,0 +1,31 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Product masters" %>
+
+<h1>登録一覧</h1>
+
+<p1>商品を編集・削除したい場合は「詳細」を<br>新しく商品を登録する場合は「新規登録」を押してください</p1><br>
+<div id="product_masters">
+   <table>
+<tr>
+<th>商品名</th>
+<th>価格</th>
+<th>出庫数</th>
+<th>予約個数</th>
+<th></th>
+
+</tr>
+  <% @product_masters.each do |product_master| %>
+  <tr>
+<td><%= product_master.product_name %></td>
+<td><%= product_master.price %>円</td>
+<td><%= product_master.number_of_issues %>個</td>
+<td><%= product_master.carry_over %>個</td>
+<td> <%= link_to "詳細", product_master %></td>
+
+  <% end %>
+  </table>
+</div>
+
+  <%= link_to "新規登録", new_product_master_path,class:"button4" %>
+ 

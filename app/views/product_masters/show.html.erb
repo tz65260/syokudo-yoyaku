@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @product_master %>
+
+<div>
+  <%= link_to "編集", edit_product_master_path(@product_master) ,class:"button7"%> 
+    <%= link_to "一覧へ戻る", product_masters_path,class:"button1" %>
+
+  <%= button_to "削除", @product_master, method: :delete ,class:"submit-button"%>
+</div>

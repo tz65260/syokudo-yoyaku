@@ -1,0 +1,10 @@
+<h1>予約が完了しました！</h1>
+
+<p>
+  予約番号：
+  <%= @reservation_ids.join("、") if @reservation_ids.present? %>
+</p>
+
+<br>
+
+<%= link_to "トップへ戻る", root_path, class: "button" %>

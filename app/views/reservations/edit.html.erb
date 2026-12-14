@@ -1,0 +1,12 @@
+<% content_for :title, "Editing reservation" %>
+<div class="margin">
+ <h1>予約編集</h1>
+
+ <%= render "form", reservation: @reservation %>
+
+ <br>
+
+ <div>
+   <%= link_to "編集キャンセル", reservations_path ,class:"button1"%>
+ </div>
+</div>

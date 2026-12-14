@@ -1,0 +1,79 @@
+
+<div class="margin">
+
+  <h1 style="text-align:center;">🔎 予約番号確認</h1>
+
+  <p style="text-align:center;">
+    予約したときと同じクラス・氏名を入力してください。
+  </p>
+
+  <%= form_with url: reservation_lookup_path, method: :get, local: true do %>
+
+    <div style="margin:20px auto; max-width:600px;">
+
+      <p><strong>クラス</strong></p>
+      <%= select_tag :classroom,
+          options_for_select(@classrooms, params[:classroom]),
+          include_blank: "クラスを選択してください",
+          required: true,
+          style: "width:100%; padding:12px; font-size:18px;" %>
+
+      <p><strong>氏名（漢字）</strong></p>
+      <%= text_field_tag :name,
+          params[:name],
+          placeholder: "例：山田 太郎",
+          required: true,
+          style: "width:100%; padding:12px; font-size:18px;" %>
+
+      <div style="text-align:center; margin-top:25px;">
+        <%= submit_tag "予約を確認する", class: "button" %>
+      </div>
+
+    </div>
+
+  <% end %>
+
+  <% if params[:name].present? && params[:classroom].present? %>
+
+    <hr>
+
+    <h2 style="text-align:center;">検索結果</h2>
+
+    <% if @reservations.any? %>
+
+      <% @reservations.group_by { |r| [r.pickup_date, r.reservation_group_id] }.each do |key, reservations| %>
+
+        <div style="border:2px solid #159447; border-radius:12px; padding:20px; margin:20px auto; max-width:600px;">
+
+          <h2 style="text-align:center; color:#159447;">
+            予約番号：<%= key[1].to_s.rjust(4, "0") %>
+          </h2>
+
+          <p>受取日：<%= key[0]&.strftime("%-m月%-d日") %></p>
+
+          <% reservations.each do |reservation| %>
+            <p>
+              商品：<%= reservation.product_master&.product_name %>
+              ／ 個数：<%= reservation.number_of_pieces %>個
+            </p>
+          <% end %>
+
+          <p style="color:green; font-weight:bold;">予約あり</p>
+
+        </div>
+
+      <% end %>
+
+    <% else %>
+
+      <p style="text-align:center; color:red;">
+        該当する予約が見つかりませんでした。
+      </p>
+
+    <% end %>
+
+  <% end %>
+
+  
+
+</div>

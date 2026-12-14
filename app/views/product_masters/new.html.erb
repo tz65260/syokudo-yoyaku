@@ -1,0 +1,14 @@
+<div class="margin">
+ <% content_for :title, "新規登録" %>
+
+ <h1>新規登録</h1>
+
+ <p1>登録した商品を閲覧・編集する場合は「登録一覧」を押してください</p1><br>
+ <%= render "form", product_master: @product_master %>
+
+ <br>
+
+ <div>
+   <%= link_to "登録一覧", product_masters_path,class:"button1" %>
+ </div>
+</div>

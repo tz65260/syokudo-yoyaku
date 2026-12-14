@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @customer %>
+
+<div>
+  <%= link_to "顧客情報編集", edit_customer_path(@customer) %> |
+  <%= link_to "顧客一覧に戻る", customers_path %>
+
+  <%= button_to "削除", @customer, method: :delete %>
+</div>

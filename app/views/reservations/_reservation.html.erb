@@ -1,0 +1,25 @@
+<div id="<%= dom_id reservation %>">
+  <p>
+    <strong>クラス名:</strong>
+    <%= reservation.customer.classroom %>
+  </p>
+
+  <p>
+    <strong>氏名:</strong>
+    <%= reservation.customer.name %>
+  </p>
+
+  <p>
+    <strong>商品名:</strong>
+    <%= reservation.product_master.product_name %>
+  </p>
+  <p>
+    <strong>予約個数:</strong>
+    <%= reservation.number_of_pieces %>
+  </p>
+  <p>
+    <strong>支払金額:</strong>
+    <%= reservation.total_price %>円
+  </p>
+  
+</div>

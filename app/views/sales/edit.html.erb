@@ -1,0 +1,12 @@
+<% content_for :title, "Editing sale" %>
+
+<h1>会計編集</h1>
+
+<%= render "form", sale: @sale %>
+
+<br>
+
+<div>
+  <%= link_to "会計詳細", @sale %> |
+  <%= link_to "会計一覧へ戻る", sales_path %>
+</div>

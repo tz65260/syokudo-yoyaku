@@ -1,0 +1,193 @@
+class SalesController < ApplicationController
+  before_action :set_sale, only: %i[ show edit update destroy ]
+  def kanri
+  end
+  # GET /sales or /sales.json
+  def index
+  @sales = Sale.all
+  @product_masters = ProductMaster.all
+
+  @product_sales = @sales.group_by(&:product_master_id).map do |product_master_id, sales|
+    product_master = ProductMaster.find(product_master_id)
+
+    {
+      product_master: product_master,
+      number_of_pieces: sales.sum { |sale| sale.number_of_pieces.to_i },
+      total_sum: sales.sum { |sale| sale.sum.to_i }
+    }
+  end
+
+  @total_sum = @sales.sum { |sale| sale.sum.to_i }
+  @total_pieces = @sales.sum { |sale| sale.number_of_pieces.to_i }
+end
+
+
+def product
+  @product_master = ProductMaster.find(params[:id])
+  @sales = Sale.where(product_master_id: @product_master.id)
+
+  @total_pieces = @sales.sum { |sale| sale.number_of_pieces.to_i }
+  @total_sum = @sales.sum { |sale| sale.sum.to_i }
+end
+
+  # GET /sales/1 or /sales/1.json
+  def show
+  @product_masters = ProductMaster.all
+  end
+ 
+
+  # GET /sales/new
+  def new
+    @sale = Sale.new
+    @product_masters = ProductMaster.all
+    @reservation = Reservation.all
+    @total_sum = Sale.sum(&:sum) 
+  end
+
+  # GET /sales/1/edit
+  def edit
+    @product_masters = ProductMaster.all
+  end
+
+  # POST /sales or /sales.json
+  def create
+    @sale = Sale.new(sale_params)
+    @product_masters = ProductMaster.all
+    respond_to do |format|
+      if @sale.save
+        format.html { redirect_to @sale, notice: "会計情報が登録されました。"}
+        format.json { render :show, status: :created, location: @sale }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @sale.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def sales_create
+    @sale_total = SaleTotal.new(sale_total_params)
+
+    respond_to do |format|
+      if sales_total_save
+        format.html { redirect_to sales_sale_input_path, notice: "注文を登録しました" }
+        format.json { render :show, status: :created, location: @sale }
+      else
+        format.html { render :sale_input, status: :unprocessable_entity }
+        format.json { render json: @sale.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def sales_total_save
+    unless @sale_total.save
+      return false
+    end
+    sale_total_id = @sale_total.id
+    Sale.where(sale_total_id: sale_total_id).where(number_of_pieces: 0).delete_all
+    sales = Sale.where(sale_total_id: sale_total_id)
+    sales.each do |sale|
+      unless sale.reservation_id.blank?
+        reservation = Reservation.find(sale.reservation_id)
+        reservation.update!(processed_fiag: 1)
+      end
+    end
+
+  end
+
+  # PATCH/PUT /sales/1 or /sales/1.json
+  def update
+    respond_to do |format|
+      if @sale.update(sale_params)
+        format.html { redirect_to @sale, notice: "注文を編集しました。" }
+        format.json { render :show, status: :ok, location: @sale }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @sale.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def sale_input
+  @sale_total = SaleTotal.new
+  sale_data = []
+
+  classroom = params[:classroom]
+  name = params[:name]
+
+  if classroom.blank? || name.blank?
+    @product_masters = ProductMaster.all
+    @product_masters.each do |data|
+      sale_data << {
+        "product_master_id" => data.id,
+        "product_name" => data.product_name,
+        "number_of_pieces" => 0,
+        "reservation_id" => ""
+      }
+    end
+  else
+    reservations = Reservation.where(classroom: classroom, name: name)
+
+    reservations.each do |data|
+      product_master = ProductMaster.find(data.product_master_id)
+      sale_data << {
+        "product_master_id" => data.product_master_id,
+        "product_name" => product_master.product_name,
+        "number_of_pieces" => data.number_of_pieces,
+        "reservation_id" => data.id
+      }
+    end
+  end
+
+  @sale_total.sales.build(sale_data)
+end
+  def sales_input2
+    @sale_total = SaleTotal.new
+    sale_data = []
+
+    customer_id = params["customer_id"] 
+    product_master_id = params["product_master_id"]
+    product_name = params["product_name"]
+    if customer_id.blank?
+      @product_masters = ProductMaster.all
+      @product_masters.each do |data|
+        sale_data << { "product_master_id" => data.id ,"product_name" => data.product_name,"number_of_pieces" => 0,"reservation_id" => ""}
+      end
+    else
+      reservations = Reservation.where(customer_id: customer_id)
+      if product_master_id==product_master_id
+        reservations.each do |data|
+          product_master = ProductMaster.find(data.product_master_id)
+          sale_data << { "product_master_id" => data.product_master_id ,"product_name" => product_master.product_name,"number_of_pieces" => data.number_of_pieces,"reservation_id" => data.id}
+        end
+      end
+    end
+    @sale_total.sales.build(sale_data)
+  end
+
+  # DELETE /sales/1 or /sales/1.json
+  def destroy
+    @sale.destroy!
+
+    respond_to do |format|
+      format.html { redirect_to sales_path, status: :see_other, notice: "注文を削除しました。" }
+      format.json { head :no_content }
+    end
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_sale
+      @sale = Sale.find(params.expect(:id))
+    end
+
+    # Only allow a list of trusted parameters through.
+    def sale_params
+      params.expect(sale: [ :product_master_id, :sum, :total_quantity, :total_sum, :number_of_pieces ])
+    end
+    def sale_total_params
+      params.require(:sale_total).permit(
+        :amount,
+        sales_attributes: [ :product_master_id, :sum, :total_quantity, :total_sum, :number_of_pieces, :reservation_id ]
+        )
+    end
+end

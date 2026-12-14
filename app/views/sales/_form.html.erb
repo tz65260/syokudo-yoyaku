@@ -1,0 +1,31 @@
+<%= form_with(model: sale) do |form| %>
+  <% if sale.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(sale.errors.count, "error") %> prohibited this sale from being saved:</h2>
+
+      <ul>
+        <% sale.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <% @product_masters.each do |product| %>
+      <label>
+        <%= form.radio_button :product_master_id, product.id %>
+        <%= product.product_name %>（ <%= product.price %>円）
+      </label><br>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :個数, style: "display: block" %>
+    <%= form.number_field :number_of_pieces,min: 0 %>
+  </div>
+
+  <div>
+    <%= form.submit "送信" %>
+  </div>
+<% end %>

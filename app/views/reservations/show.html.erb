@@ -1,0 +1,9 @@
+<p style="color: green"><%= notice %></p>
+<div class="margin">
+ <p1 >予約の変更はできません。<br>変更したい場合は当日受け取り時に模擬店側へお伝えください。</p1><br>
+ <%= render @reservation %>
+ <div class="flex">
+   <%= link_to "予約編集", edit_reservation_path(@reservation) ,class:"button1"%> 
+   <%= button_to "予約削除", @reservation, method: :delete ,class:"submit-button"%>
+ </div>
+</div>

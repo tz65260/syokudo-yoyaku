@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @sale %>
+
+<div>
+  <%= link_to "会計編集", edit_sale_path(@sale) %> |
+  <%= link_to "会計一覧へ戻る", sales_path %>
+
+  <%= button_to "会計情報削除", @sale, method: :delete %>
+</div>
